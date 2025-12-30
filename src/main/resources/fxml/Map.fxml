@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.MapController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#208627" height="600.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="5.0" width="800.0" />
+      <Rectangle fill="#a8892b" height="75.0" layoutY="260.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="800.0" />
+      <Pane prefHeight="70.0" prefWidth="800.0">
+         <children>
+            <Label fx:id="waveCounter" alignment="CENTER" layoutX="627.0" layoutY="8.0" prefHeight="35.0" prefWidth="159.0" text="Wave x/15">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Label fx:id="scoreLabel" layoutX="14.0" layoutY="8.0" prefHeight="35.0" prefWidth="228.0" text="Score:">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane prefHeight="600.0" prefWidth="800.0">
+         <children>
+            <Pane fx:id="hotbarPane" prefHeight="600.0" prefWidth="800.0">
+               <children>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#bfbfbf" height="100.0" layoutY="500.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="800.0" />
+                  <Button fx:id="buyTower1" layoutX="171.0" layoutY="513.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" textAlignment="CENTER" wrapText="true" />
+                  <Button fx:id="buyTower2" layoutX="274.0" layoutY="513.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" textAlignment="CENTER" wrapText="true" />
+                  <Button fx:id="buyTower3" layoutX="369.0" layoutY="513.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" textAlignment="CENTER" wrapText="true" />
+                  <Button fx:id="sellButton" layoutX="711.0" layoutY="513.0" mnemonicParsing="false" onAction="#onSellClicked" prefHeight="75.0" prefWidth="75.0" text="Sell" textAlignment="CENTER" wrapText="true" />
+                  <Button fx:id="buyTower4" layoutX="461.0" layoutY="513.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" textAlignment="CENTER" wrapText="true" />
+                  <Label fx:id="cashLabel" layoutX="14.0" layoutY="533.0" prefHeight="35.0" prefWidth="129.0" text="Cash: 0">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="buyTower5" layoutX="554.0" layoutY="513.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" textAlignment="CENTER" wrapText="true" />
+                  <Button fx:id="shopButton" layoutX="360.0" layoutY="10.0" mnemonicParsing="false" onAction="#onShopClicked" onMouseEntered="#onMouseEnterShop" onMouseExited="#onMouseExitShop" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: transparent;" textAlignment="JUSTIFY" wrapText="true">
+                     <graphic>
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/ShopBag.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </Pane>
+            <Button fx:id="placeTower1" layoutX="210.0" layoutY="180.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" text="Place Tower" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="placeTower4" layoutX="515.0" layoutY="340.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" text="Place Tower" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="placeTower2" layoutX="515.0" layoutY="180.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" text="Place Tower" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="placeTower3" layoutX="210.0" layoutY="340.0" mnemonicParsing="false" prefHeight="75.0" prefWidth="75.0" text="Place Tower" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="startWaveButton" layoutX="643.0" layoutY="51.0" mnemonicParsing="false" onAction="#onStartWaveClicked" prefHeight="39.0" prefWidth="143.0" text="Start Wave">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+      <Pane fx:id="shopInventoryPane" prefHeight="600.0" prefWidth="800.0">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="350.0" layoutX="400.0" layoutY="125.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="200.0" layoutX="100.0" layoutY="125.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="150.0" layoutX="100.0" layoutY="325.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
+            <Button layoutX="655.0" layoutY="130.0" mnemonicParsing="false" onAction="#onCloseShopClicked" prefHeight="40.0" prefWidth="40.0" text="X" />
+            <Label alignment="CENTER" layoutX="100.0" layoutY="125.0" prefHeight="50.0" prefWidth="100.0" text="SHOP">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="400.0" layoutY="125.0" prefHeight="50.0" prefWidth="100.0" text="BAG">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Button fx:id="shopTower1" layoutX="110.0" layoutY="175.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Wizard.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="shopTower3" layoutX="260.0" layoutY="175.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Gold.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="shopTower4" layoutX="330.0" layoutY="175.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Wood.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="shopTower2" layoutX="185.0" layoutY="175.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Coal.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="shopUpgrade1" layoutX="110.0" layoutY="250.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/WizardUp.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="shopUpgrade3" layoutX="260.0" layoutY="250.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/GoldUp.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="shopUpgrade4" layoutX="330.0" layoutY="250.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/WoodUp.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="shopUpgrade2" layoutX="185.0" layoutY="250.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/CoalUp.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="bagPlaced1" layoutX="410.0" layoutY="190.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagPlaced3" layoutX="565.0" layoutY="190.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagPlaced4" layoutX="640.0" layoutY="190.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagPlaced2" layoutX="487.0" layoutY="190.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagReserve1" layoutX="410.0" layoutY="275.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagReserve3" layoutX="525.0" layoutY="275.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagReserve4" layoutX="582.0" layoutY="275.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagReserve2" layoutX="467.0" layoutY="275.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem1" layoutX="410.0" layoutY="355.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem3" layoutX="565.0" layoutY="355.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem4" layoutX="640.0" layoutY="355.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem2" layoutX="490.0" layoutY="355.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem5" layoutX="410.0" layoutY="415.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem7" layoutX="565.0" layoutY="415.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem8" layoutX="640.0" layoutY="415.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="bagItem6" layoutX="490.0" layoutY="415.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Label layoutX="410.0" layoutY="335.0" prefHeight="20.0" prefWidth="275.0" text="ITEMS">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="410.0" layoutY="255.0" prefHeight="20.0" prefWidth="275.0" text="RESERVE TOWERS">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="410.0" layoutY="170.0" prefHeight="20.0" prefWidth="275.0" text="PLACED TOWERS">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="shopNameLabel" layoutX="110.0" layoutY="335.0" prefHeight="20.0" prefWidth="275.0" text="NAME:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="shopCostLabel" layoutX="110.0" layoutY="370.0" prefHeight="20.0" prefWidth="275.0" text="COST:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="shopRALabel" layoutX="110.0" layoutY="405.0" prefHeight="20.0" prefWidth="275.0" text="RESOURCE AMOUNT:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="shopSPRLabel" layoutX="110.0" layoutY="440.0" prefHeight="20.0" prefWidth="275.0" text="SECONDS PER RESOURCE:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Button fx:id="bagReserve5" layoutX="640.0" layoutY="275.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="purchaseButton" layoutX="335.0" layoutY="365.0" mnemonicParsing="false" onAction="#onBuyClicked" prefHeight="50.0" prefWidth="50.0" text="BUY" />
+         </children>
+      </Pane>
+      <Pane fx:id="pickTowersPane" prefHeight="600.0" prefWidth="800.0" visible="false">
+         <children>
+            <Rectangle fill="WHITE" height="600.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
+            <Button fx:id="towerButton1" layoutX="31.0" layoutY="125.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0">
+               <graphic>
+                  <ImageView fitHeight="80.0" fitWidth="80.0">
+                     <image>
+                        <Image url="@/images/Wizard.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="towerButton3" layoutX="31.0" layoutY="267.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0">
+               <graphic>
+                  <ImageView fitHeight="80.0" fitWidth="80.0">
+                     <image>
+                        <Image url="@/images/Gold.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="towerButton4" layoutX="183.0" layoutY="267.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0">
+               <graphic>
+                  <ImageView fitHeight="80.0" fitWidth="80.0">
+                     <image>
+                        <Image url="@/images/Wood.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="towerButton2" layoutX="183.0" layoutY="125.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0">
+            <graphic>
+               <ImageView fitHeight="80.0" fitWidth="80.0">
+                  <image>
+                     <Image url="@/images/Coal.png" />
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+            <Label alignment="CENTER" layoutX="150.0" layoutY="25.0" prefHeight="100.0" prefWidth="514.0" text="CHOOSE YOUR TOWERS">
+               <font>
+                  <Font size="42.0" />
+               </font>
+            </Label>
+            <Button fx:id="selectedTower1" layoutX="31.0" layoutY="466.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" />
+            <Button fx:id="selectedTower2" layoutX="183.0" layoutY="466.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" />
+            <Button fx:id="selectedTower3" layoutX="330.0" layoutY="466.0" mnemonicParsing="false" prefHeight="120.0" prefWidth="120.0" />
+            <Label fx:id="costLabel" layoutX="390.0" layoutY="272.0" prefHeight="35.0" prefWidth="368.0" text="COST:">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <Label fx:id="resourceAmountLabel" layoutX="390.0" layoutY="309.0" prefHeight="35.0" prefWidth="394.0" text="RESOURCE AMOUNT:">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <Label fx:id="secondsPerAttackLabel" layoutX="390.0" layoutY="352.0" prefHeight="35.0" prefWidth="368.0" text="SECONDS PER ATTACK:">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <Button layoutX="618.0" layoutY="501.0" mnemonicParsing="false" onAction="#onConfirmClicked" prefHeight="51.0" prefWidth="143.0" text="Confirm">
+               <font>
+                  <Font size="24.0" />
+               </font></Button>
+            <Label fx:id="nameLabel" layoutX="390.0" layoutY="235.0" prefHeight="35.0" prefWidth="378.0" text="NAME:">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <Label alignment="CENTER" layoutX="31.0" layoutY="415.0" prefHeight="51.0" prefWidth="359.0" text="SELECTED TOWERS:">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="selectDifficultyPane" disable="true" prefHeight="600.0" prefWidth="800.0">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="600.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
+            <Label layoutX="162.0" layoutY="51.0" text="SELECT DIFFICULTY">
+               <font>
+                  <Font size="56.0" />
+               </font>
+            </Label>
+            <Button fx:id="easyButton" layoutX="162.0" layoutY="200.0" mnemonicParsing="false" onAction="#onEasyClicked" prefHeight="200.0" prefWidth="200.0" text="EASY">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Button>
+            <Button fx:id="hardButton" layoutX="438.0" layoutY="200.0" mnemonicParsing="false" onAction="#onHardClicked" prefHeight="200.0" prefWidth="200.0" text="HARD">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+      <Pane fx:id="losePane" disable="true" prefHeight="600.0" prefWidth="800.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" height="600.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
+            <Label fx:id="lostLabel" alignment="TOP_CENTER" layoutX="172.0" layoutY="125.0" prefHeight="232.0" prefWidth="400.0" text="LOST!!!" textAlignment="CENTER" textFill="RED" wrapText="true">
+               <font>
+                  <Font size="60.0" />
+               </font>
+            </Label>
+            <Button layoutX="277.0" layoutY="329.0" mnemonicParsing="false" onAction="#onPlayAgain" text="Play Again">
+               <font>
+                  <Font size="32.0" />
+               </font>
+            </Button>
+            <Label fx:id="lostScore" layoutX="284.0" layoutY="283.0" text="Score" textFill="RED">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+         </children>
+      </Pane>
+      <Pane fx:id="winPane" disable="true" prefHeight="600.0" prefWidth="800.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="600.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
+            <Label fx:id="winLabel" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="172.0" layoutY="125.0" prefHeight="232.0" prefWidth="400.0" text="WIN!!!" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="60.0" />
+               </font>
+            </Label>
+            <Button layoutX="277.0" layoutY="329.0" mnemonicParsing="false" onAction="#onPlayAgain" text="Play Again">
+               <font>
+                  <Font size="32.0" />
+               </font>
+            </Button>
+            <Label fx:id="winScore" layoutX="284.0" layoutY="283.0" text="Score:">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+         </children>
+      </Pane>
+      <Pane fx:id="postWaveUpgradePane" prefHeight="600.0" prefWidth="800.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="600.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
+            <Label alignment="CENTER" layoutY="24.0" prefHeight="75.0" prefWidth="800.0" text="CHOOSE YOUR UPGRADE">
+               <font>
+                  <Font size="42.0" />
+               </font>
+            </Label>
+            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="86.0" layoutY="170.0" mnemonicParsing="false" onAction="#onDamageAmpClicked" prefHeight="260.0" prefWidth="150.0" text="TOWERS DO MORE DAMAGE" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Button>
+            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="566.0" layoutY="170.0" mnemonicParsing="false" onAction="#onCashGrabClicked" prefHeight="260.0" prefWidth="150.0" text="GAIN MORE CASH" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Button>
+            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="331.0" layoutY="170.0" mnemonicParsing="false" onAction="#onAttackSpeedAmpClicked" prefHeight="260.0" prefWidth="150.0" text="TOWERS SHOOT FASTER" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+      <Pane fx:id="alertPane" layoutY="40.0" prefHeight="68.0" prefWidth="214.0">
+         <children>
+            <Label fx:id="alertLabel" layoutX="14.0" layoutY="17.0" prefHeight="35.0" prefWidth="269.0" text="Label" textFill="RED">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Button fx:id="pauseButton" alignment="BOTTOM_LEFT" contentDisplay="CENTER" layoutY="577.0" mnemonicParsing="false" onAction="#onPauseAndUnpause" text="Pause Music" textAlignment="CENTER" />
+   </children>
+</Pane>
